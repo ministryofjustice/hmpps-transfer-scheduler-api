@@ -1,0 +1,412 @@
+<?xml version="1.0" encoding="UTF-8"?><database name="transfer" schema="public" type="PostgreSQL - 19.0 (Debian 19.0-2.pgdg13+1)">
+   <sequences>
+      <sequence increment="1" name="audit_revision_id_seq" startValue="1"/>
+   </sequences>
+   <tables>
+      <table name="audit_revision" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('audit_revision_id_seq'::regclass)" digits="0" id="0" name="id" nullable="false" remarks="" size="19" type="bigserial" typeCode="-5">
+            <child column="rev_id" foreignKey="fk_hmpps_domain_event_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="hmpps_domain_event_audit"/>
+            <child column="rev_id" foreignKey="fk_movement_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="movement_audit"/>
+            <child column="rev_id" foreignKey="fk_plan_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="plan_audit"/>
+            <child column="rev_id" foreignKey="fk_schedule_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="schedule_audit"/>
+            <child column="legacy_id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="transfer"/>
+            <child column="legacy_id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="transfer_audit"/>
+            <child column="rev_id" foreignKey="fk_transfer_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="transfer_audit"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="1" name="timestamp" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="source" nullable="false" remarks="" size="6" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="affected_entities" nullable="false" remarks="" size="2147483647" type="_text" typeCode="2003"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="username" nullable="false" remarks="" size="64" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="caseload_id" nullable="true" remarks="" size="10" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="reason" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="pk_audit_revision" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <checkConstraint constraint="((source)::text = ANY ((ARRAY['DPS'::character varying, 'NOMIS'::character varying])::text[]))" name="ch_audit_revision_source"/>
+      </table>
+      <table name="flyway_schema_history" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="installed_rank" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="true" remarks="" size="50" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="description" nullable="false" remarks="" size="200" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="type" nullable="false" remarks="" size="20" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="script" nullable="false" remarks="" size="1000" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="checksum" nullable="true" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="installed_by" nullable="false" remarks="" size="100" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="now()" digits="6" id="7" name="installed_on" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="execution_time" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="success" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <primaryKey column="installed_rank" sequenceNumberInPK="1"/>
+         <index name="flyway_schema_history_pk" unique="true">
+            <column ascending="true" name="installed_rank"/>
+         </index>
+         <index name="flyway_schema_history_s_idx" unique="false">
+            <column ascending="true" name="success"/>
+         </index>
+      </table>
+      <table name="hmpps_domain_event" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="entity_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="event_type" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="event" nullable="false" remarks="" size="2147483647" type="jsonb" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="published" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="pk_hmpps_domain_event" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="idx_hmpps_domain_event_unpublished" unique="false">
+            <column ascending="true" name="id"/>
+         </index>
+      </table>
+      <table name="hmpps_domain_event_audit" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="rev_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="fk_hmpps_domain_event_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="rev_type" nullable="false" remarks="" size="5" type="int2" typeCode="5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="entity_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="event_type" nullable="false" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="event" nullable="false" remarks="" size="2147483647" type="jsonb" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="published" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <primaryKey column="rev_id" sequenceNumberInPK="2"/>
+         <index name="pk_hmpps_domain_event_audit" unique="true">
+            <column ascending="true" name="id"/>
+            <column ascending="true" name="rev_id"/>
+         </index>
+         <index name="idx_hmpps_domain_event_audit_event_type_entity_id" unique="false">
+            <column ascending="true" name="event_type"/>
+            <column ascending="true" name="entity_id"/>
+         </index>
+      </table>
+      <table name="migration_system_audit" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="1" name="created_at" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="created_by" nullable="false" remarks="" size="64" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="3" name="modified_at" nullable="true" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="modified_by" nullable="true" remarks="" size="64" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="legacy_data" nullable="true" remarks="" size="2147483647" type="jsonb" typeCode="1111"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="pk_migration_system_audit" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+      </table>
+      <table name="movement" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="transfer_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
+            <parent column="id" foreignKey="fk_movement_transfer" implied="false" onDeleteCascade="false" schema="public" table="transfer"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="3" name="occurred_at" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="reason_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
+            <parent column="id" foreignKey="fk_movement_reason" implied="false" onDeleteCascade="false" schema="public" table="transfer_reason"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="logistics_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
+            <parent column="id" foreignKey="fk_movement_logistics" implied="false" onDeleteCascade="false" schema="public" table="transfer_logistics"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="destination_code" nullable="false" remarks="" size="6" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="comments" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="legacy_id" nullable="true" remarks="" size="32" type="varchar" typeCode="12"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="pk_movement" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="idx_movement_transfer_id" unique="false">
+            <column ascending="true" name="transfer_id"/>
+         </index>
+         <index name="uq_movement_legacy_id" unique="true">
+            <column ascending="true" name="legacy_id"/>
+         </index>
+         <index name="uq_movement_transfer" unique="true">
+            <column ascending="true" name="transfer_id"/>
+         </index>
+      </table>
+      <table name="movement_audit" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="rev_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="fk_movement_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="rev_type" nullable="false" remarks="" size="5" type="int2" typeCode="5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="transfer_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="5" name="occurred_at" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="reason_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="logistics_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="destination_code" nullable="false" remarks="" size="6" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="comments" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="legacy_id" nullable="true" remarks="" size="32" type="varchar" typeCode="12"/>
+         <index name="idx_movement_audit_legacy_id" unique="false">
+            <column ascending="true" name="legacy_id"/>
+         </index>
+      </table>
+      <table name="person_summary" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="person_identifier" nullable="false" remarks="" size="10" type="varchar" typeCode="12">
+            <child column="person_identifier" foreignKey="fk_transfer_person" implied="false" onDeleteCascade="false" schema="public" table="transfer"/>
+            <child column="person_identifier" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="transfer_audit"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="first_name" nullable="false" remarks="" size="64" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="last_name" nullable="false" remarks="" size="64" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="prison_code" nullable="true" remarks="" size="6" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="cell_location" nullable="true" remarks="" size="64" type="varchar" typeCode="12"/>
+         <primaryKey column="person_identifier" sequenceNumberInPK="1"/>
+         <index name="pk_person_summary" unique="true">
+            <column ascending="true" name="person_identifier"/>
+         </index>
+         <index name="idx_person_summary_name" unique="false"/>
+         <index name="idx_person_summary_prison_code_person_identifier" unique="false">
+            <column ascending="true" name="prison_code"/>
+            <column ascending="true" name="person_identifier"/>
+         </index>
+      </table>
+      <table name="plan" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
+            <parent column="id" foreignKey="fk_plan_transfer" implied="false" onDeleteCascade="false" schema="public" table="transfer"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="requested_on" nullable="false" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="priority_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
+            <parent column="id" foreignKey="fk_plan_priority" implied="false" onDeleteCascade="false" schema="public" table="transfer_priority"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="comments" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="pk_plan" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+      </table>
+      <table name="plan_audit" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="rev_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="fk_plan_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="rev_type" nullable="false" remarks="" size="5" type="int2" typeCode="5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="requested_on" nullable="false" remarks="" size="13" type="date" typeCode="91"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="priority_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="comments" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+      </table>
+      <table name="reference_data_domain" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="code" nullable="false" remarks="" size="32" type="varchar" typeCode="12">
+            <child column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="transfer_cancellation_reason"/>
+            <child column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="transfer_logistics"/>
+            <child column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="transfer_priority"/>
+            <child column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="transfer_reason"/>
+            <child column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="transfer_status"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="description" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <primaryKey column="code" sequenceNumberInPK="1"/>
+         <index name="pk_reference_data_domain" unique="true">
+            <column ascending="true" name="code"/>
+         </index>
+      </table>
+      <table name="schedule" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
+            <parent column="id" foreignKey="fk_schedule_transfer" implied="false" onDeleteCascade="false" schema="public" table="transfer"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="2" name="start" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="comments" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="pk_schedule" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="idx_schedule_start" unique="false">
+            <column ascending="true" name="start"/>
+         </index>
+      </table>
+      <table name="schedule_audit" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="rev_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="fk_schedule_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="rev_type" nullable="false" remarks="" size="5" type="int2" typeCode="5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="6" id="4" name="start" nullable="false" remarks="" size="29" type="timestamp" typeCode="93"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="comments" nullable="true" remarks="" size="2147483647" type="text" typeCode="12"/>
+      </table>
+      <table name="transfer" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
+            <child column="transfer_id" foreignKey="fk_movement_transfer" implied="false" onDeleteCascade="false" schema="public" table="movement"/>
+            <child column="id" foreignKey="fk_plan_transfer" implied="false" onDeleteCascade="false" schema="public" table="plan"/>
+            <child column="id" foreignKey="fk_schedule_transfer" implied="false" onDeleteCascade="false" schema="public" table="schedule"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="person_identifier" nullable="false" remarks="" size="10" type="varchar" typeCode="12">
+            <parent column="person_identifier" foreignKey="fk_transfer_person" implied="false" onDeleteCascade="false" schema="public" table="person_summary"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="prison_code" nullable="false" remarks="" size="6" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="status_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
+            <parent column="id" foreignKey="fk_transfer_status" implied="false" onDeleteCascade="false" schema="public" table="transfer_status"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="reason_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
+            <parent column="id" foreignKey="fk_transfer_reason" implied="false" onDeleteCascade="false" schema="public" table="transfer_reason"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="logistics_id" nullable="true" remarks="" size="2147483647" type="uuid" typeCode="1111">
+            <parent column="id" foreignKey="fk_transfer_logistics" implied="false" onDeleteCascade="false" schema="public" table="transfer_logistics"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="destination_code" nullable="true" remarks="" size="6" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="legacy_id" nullable="true" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="audit_revision"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="stage" nullable="false" remarks="" size="2147483647" type="transfer_stage" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="cancellation_reason_id" nullable="true" remarks="" size="2147483647" type="uuid" typeCode="1111">
+            <parent column="id" foreignKey="fk_transfer_cancellation_reason" implied="false" onDeleteCascade="false" schema="public" table="transfer_cancellation_reason"/>
+         </column>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="pk_transfer" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="idx_transfer_person_stage" unique="false">
+            <column ascending="true" name="person_identifier"/>
+            <column ascending="true" name="stage"/>
+         </index>
+         <index name="idx_transfer_prison_code_person_identifier" unique="false">
+            <column ascending="true" name="prison_code"/>
+            <column ascending="true" name="person_identifier"/>
+         </index>
+         <index name="idx_transfer_prison_code_stage_status_id" unique="false">
+            <column ascending="true" name="prison_code"/>
+            <column ascending="true" name="stage"/>
+            <column ascending="true" name="status_id"/>
+         </index>
+         <index name="uq_transfer_legacy_id" unique="true">
+            <column ascending="true" name="legacy_id"/>
+         </index>
+         <checkConstraint constraint="reason_id IS NOT NULL" name="transfer_reason_id_not_null1"/>
+         <checkConstraint constraint="status_id IS NOT NULL" name="transfer_status_id_not_null1"/>
+      </table>
+      <table name="transfer_audit" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="null" digits="0" id="0" name="rev_id" nullable="false" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="fk_transfer_audit_revision" implied="false" onDeleteCascade="false" schema="public" table="audit_revision"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="rev_type" nullable="false" remarks="" size="5" type="int2" typeCode="5"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="version" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="person_identifier" nullable="false" remarks="" size="10" type="varchar" typeCode="12">
+            <parent column="person_identifier" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="person_summary"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="5" name="prison_code" nullable="false" remarks="" size="6" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="6" name="status_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="7" name="reason_id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="8" name="logistics_id" nullable="true" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="9" name="destination_code" nullable="true" remarks="" size="6" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="10" name="legacy_id" nullable="true" remarks="" size="19" type="int8" typeCode="-5">
+            <parent column="id" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="audit_revision"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="11" name="stage" nullable="false" remarks="" size="2147483647" type="transfer_stage" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="12" name="cancellation_reason_id" nullable="true" remarks="" size="2147483647" type="uuid" typeCode="1111"/>
+         <index name="idx_transfer_audit_legacy_id" unique="false">
+            <column ascending="true" name="legacy_id"/>
+         </index>
+      </table>
+      <table name="transfer_cancellation_reason" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="uuidv7()" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
+            <child column="cancellation_reason_id" foreignKey="fk_transfer_cancellation_reason" implied="false" onDeleteCascade="false" schema="public" table="transfer"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="code" nullable="false" remarks="" size="32" type="varchar" typeCode="12">
+            <parent column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="reference_data_domain"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="description" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="sequence_number" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="active" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="pk_transfer_cancellation_reason" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="uq_transfer_cancellation_reason" unique="true">
+            <column ascending="true" name="code"/>
+         </index>
+         <index name="uq_transfer_cancellation_reason_sequence_number" unique="true">
+            <column ascending="true" name="sequence_number"/>
+         </index>
+      </table>
+      <table name="transfer_logistics" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="uuidv7()" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
+            <child column="logistics_id" foreignKey="fk_movement_logistics" implied="false" onDeleteCascade="false" schema="public" table="movement"/>
+            <child column="logistics_id" foreignKey="fk_transfer_logistics" implied="false" onDeleteCascade="false" schema="public" table="transfer"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="code" nullable="false" remarks="" size="32" type="varchar" typeCode="12">
+            <parent column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="reference_data_domain"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="description" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="sequence_number" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="active" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="pk_transfer_logistics" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="uq_transfer_logistics_code" unique="true">
+            <column ascending="true" name="code"/>
+         </index>
+         <index name="uq_transfer_logistics_sequence_number" unique="true">
+            <column ascending="true" name="sequence_number"/>
+         </index>
+      </table>
+      <table name="transfer_priority" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="uuidv7()" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
+            <child column="priority_id" foreignKey="fk_plan_priority" implied="false" onDeleteCascade="false" schema="public" table="plan"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="code" nullable="false" remarks="" size="32" type="varchar" typeCode="12">
+            <parent column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="reference_data_domain"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="description" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="sequence_number" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="active" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="pk_transfer_priority" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="uq_transfer_priority_code" unique="true">
+            <column ascending="true" name="code"/>
+         </index>
+         <index name="uq_transfer_priority_sequence_number" unique="true">
+            <column ascending="true" name="sequence_number"/>
+         </index>
+      </table>
+      <table name="transfer_reason" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="uuidv7()" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
+            <child column="reason_id" foreignKey="fk_movement_reason" implied="false" onDeleteCascade="false" schema="public" table="movement"/>
+            <child column="reason_id" foreignKey="fk_transfer_reason" implied="false" onDeleteCascade="false" schema="public" table="transfer"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="code" nullable="false" remarks="" size="32" type="varchar" typeCode="12">
+            <parent column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="reference_data_domain"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="description" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="sequence_number" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="active" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="pk_transfer_reason" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="uq_transfer_reason_code" unique="true">
+            <column ascending="true" name="code"/>
+         </index>
+         <index name="uq_transfer_reason_sequence_number" unique="true">
+            <column ascending="true" name="sequence_number"/>
+         </index>
+      </table>
+      <table name="transfer_status" remarks="" schema="public" type="TABLE">
+         <column autoUpdated="false" defaultValue="uuidv7()" digits="0" id="0" name="id" nullable="false" remarks="" size="2147483647" type="uuid" typeCode="1111">
+            <child column="status_id" foreignKey="fk_transfer_status" implied="false" onDeleteCascade="false" schema="public" table="transfer"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="1" name="code" nullable="false" remarks="" size="32" type="varchar" typeCode="12">
+            <parent column="code" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" schema="public" table="reference_data_domain"/>
+         </column>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="2" name="description" nullable="false" remarks="" size="255" type="varchar" typeCode="12"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="3" name="sequence_number" nullable="false" remarks="" size="10" type="int4" typeCode="4"/>
+         <column autoUpdated="false" defaultValue="null" digits="0" id="4" name="active" nullable="false" remarks="" size="1" type="bool" typeCode="-7"/>
+         <primaryKey column="id" sequenceNumberInPK="1"/>
+         <index name="pk_transfer_status" unique="true">
+            <column ascending="true" name="id"/>
+         </index>
+         <index name="uq_transfer_status_code" unique="true">
+            <column ascending="true" name="code"/>
+         </index>
+         <index name="uq_transfer_status_sequence_number" unique="true">
+            <column ascending="true" name="sequence_number"/>
+         </index>
+      </table>
+   </tables>
+</database>
