@@ -5,6 +5,8 @@
 [![API docs](https://img.shields.io/badge/API_docs_-view-85EA2D.svg?logo=swagger)](https://transfer-scheduler-api-dev.hmpps.service.justice.gov.uk/swagger-ui/index.html)
 [![Event docs](https://img.shields.io/badge/Event_docs-view-85EA2D.svg)](https://studio.asyncapi.com/?url=https://raw.githubusercontent.com/ministryofjustice/hmpps-transfer-scheduler-api/main/async-api.yml&readOnly)
 
+Database Schema diagram: https://ministryofjustice.github.io/hmpps-transfer-scheduler-api/schema-spy-report
+
 Template github repo used for new Kotlin based projects.
 
 # Instructions
