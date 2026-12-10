@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:19
+    networks:
+      - hmpps
+    container_name: transfer-scheduler-db
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=transfer
+      - POSTGRES_USER=transfer
+      - POSTGRES_PASSWORD=5ch3du13r
+
+  localstack:
+    image: ministackorg/ministack:latest
+    networks:
+      - hmpps
+    container_name: ministack
+    ports:
+      - "4566:4566"
+
+networks:
+  hmpps:
