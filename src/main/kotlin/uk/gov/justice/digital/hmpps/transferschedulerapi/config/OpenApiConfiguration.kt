@@ -93,10 +93,10 @@ class OpenApiConfiguration(buildProperties: BuildProperties, private val context
       }
       if (roles.isNotEmpty()) {
         val rolesDescription =
-        """
+          """
         Requires one of the following roles:
         ${roles.joinToString(prefix = "* ", separator = "${System.lineSeparator()}* ")}
-        """.trimMargin()
+          """.trimMargin()
         operation.description = operation.description?.let { des ->
           """
           $des
