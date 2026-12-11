@@ -66,10 +66,10 @@ final class PersonSummary(
   }
 
   companion object {
-    val IDENTIFIER: String = PersonSummary::identifier.name
-    val FIRST_NAME: String = PersonSummary::firstName.name
-    val LAST_NAME: String = PersonSummary::lastName.name
-    val PRISON_CODE: String = PersonSummary::prisonCode.name
+    const val IDENTIFIER: String = PersonSummary::identifier.name
+    const val FIRST_NAME: String = PersonSummary::firstName.name
+    const val LAST_NAME: String = PersonSummary::lastName.name
+    const val PRISON_CODE: String = PersonSummary::prisonCode.name
   }
 }
 

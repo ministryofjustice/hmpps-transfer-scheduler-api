@@ -24,7 +24,8 @@ import java.util.UUID
 
 interface TransferRepository :
   JpaRepository<Transfer, UUID>,
-  JpaSpecificationExecutor<Transfer> {
+  JpaSpecificationExecutor<Transfer>,
+  FindIdsRepository {
 
   @EntityGraph("transfer.all")
   fun findByLegacyId(legacyId: Long): Transfer?
@@ -84,6 +85,10 @@ fun transferMatchesPersonIdentifier(personIdentifier: String, prisonCode: String
     person.matchesIdentifier(cb, personIdentifier),
     prisonCode?.let { person.matchesPrisonCode(cb, it) } ?: cb.conjunction(),
   )
+}
+
+fun transferMatchesPersonIdentifier(personIdentifier: String) = Specification<Transfer> { tr, _, cb ->
+  cb.equal(tr.get<Any>(Transfer::person.name).get<String>(IDENTIFIER), personIdentifier.uppercase())
 }
 
 fun transferMatchesPersonName(name: String, prisonCode: String?) = Specification<Transfer> { tr, _, cb ->
