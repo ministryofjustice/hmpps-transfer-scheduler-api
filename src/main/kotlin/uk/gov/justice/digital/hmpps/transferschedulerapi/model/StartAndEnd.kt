@@ -44,7 +44,7 @@ class StartAndEndValidator : ConstraintValidator<ValidStartAndEnd, StartAndEnd<*
 
 @Target(AnnotationTarget.CLASS)
 @Retention(AnnotationRetention.RUNTIME)
-@Constraint(validatedBy = [MonthBetweenValidator::class])
+@Constraint(validatedBy = [DaysBetweenValidator::class])
 annotation class ValidDateRange(
   val daysBetween: Int,
   val message: String = "Invalid date range",
@@ -52,7 +52,7 @@ annotation class ValidDateRange(
   val payload: Array<KClass<out Any>> = [],
 )
 
-class MonthBetweenValidator : ConstraintValidator<ValidDateRange, StartAndEnd<*>> {
+class DaysBetweenValidator : ConstraintValidator<ValidDateRange, StartAndEnd<*>> {
   private var daysBetween by Delegates.notNull<Int>()
 
   override fun initialize(constraintAnnotation: ValidDateRange) {

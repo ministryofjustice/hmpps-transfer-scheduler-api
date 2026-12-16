@@ -19,6 +19,7 @@ import uk.gov.justice.digital.hmpps.transferschedulerapi.domain.transferReasonCo
 import uk.gov.justice.digital.hmpps.transferschedulerapi.domain.transferStatusCodeIn
 import uk.gov.justice.digital.hmpps.transferschedulerapi.integration.prisonersearch.Prisoner
 import uk.gov.justice.digital.hmpps.transferschedulerapi.integration.prisonregister.PrisonRegisterClient
+import uk.gov.justice.digital.hmpps.transferschedulerapi.model.TransferStage
 import uk.gov.justice.digital.hmpps.transferschedulerapi.model.paged.PageMetadata
 import uk.gov.justice.digital.hmpps.transferschedulerapi.model.paged.PersonTransferSearchRequest
 import uk.gov.justice.digital.hmpps.transferschedulerapi.model.paged.PlanningSearchRequest
@@ -43,6 +44,7 @@ class SearchTransfers(
   private fun PersonTransferSearchRequest.asSpecification(personIdentifier: String): Specification<Transfer> = (
     listOfNotNull(
       transferMatchesPersonIdentifier(personIdentifier, null),
+      matchesStage(TransferStage.SCHEDULED),
     ) + defaults()
     ).reduce(Specification<Transfer>::and)
 
