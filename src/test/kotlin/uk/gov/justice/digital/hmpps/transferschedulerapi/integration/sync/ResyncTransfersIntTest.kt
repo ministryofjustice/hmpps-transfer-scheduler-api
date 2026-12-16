@@ -105,9 +105,7 @@ class ResyncTransfersIntTest(
       detail.modified?.also { assertThat(msa.modifiedBy).isEqualTo(it.by) }
       tr.movement?.also { sm ->
         val savedMov = requireNotNull(findMovement(sm.dpsId))
-        val smDetail = detail.movement!!.also {
-          with(it.movement) { offenderBookId == sm.bookingId && movementSeq == sm.sequenceNumber }
-        }
+        val smDetail = detail.movement!!
         savedMov verifyAgainst smDetail.movement
       }
       verifyAudit(
@@ -249,9 +247,7 @@ class ResyncTransfersIntTest(
       msa.data verifyAgainst detail.transfer
       tr.movement?.also { sm ->
         val savedMov = requireNotNull(findMovement(sm.dpsId))
-        val smDetail = detail.movement!!.also {
-          with(it.movement) { offenderBookId == sm.bookingId && movementSeq == sm.sequenceNumber }
-        }
+        val smDetail = detail.movement!!
         savedMov verifyAgainst smDetail.movement
       }
       verifyAudit(
@@ -349,9 +345,7 @@ class ResyncTransfersIntTest(
       msa.data verifyAgainst detail.transfer
       tr.movement?.also { sm ->
         val savedMov = requireNotNull(findMovement(sm.dpsId))
-        val smDetail = detail.movement!!.also {
-          with(it.movement) { offenderBookId == sm.bookingId && movementSeq == sm.sequenceNumber }
-        }
+        val smDetail = detail.movement!!
         savedMov verifyAgainst smDetail.movement
       }
       verifyAudit(
