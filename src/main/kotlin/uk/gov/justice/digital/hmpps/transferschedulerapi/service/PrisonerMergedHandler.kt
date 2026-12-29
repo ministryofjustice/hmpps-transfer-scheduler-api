@@ -17,18 +17,18 @@ class PrisonerMergedHandler(
   private val migrationClient: MigrationClient,
 ) {
   fun handle(de: PrisonerMerged) {
-    val pmi = de.additionalInformation
-    personSummaryService.findPersonSummary(pmi.removedNomsNumber)?.also { person ->
+    (val removedNomsNumber, val nomsNumber) = de.additionalInformation
+    personSummaryService.findPersonSummary(removedNomsNumber)?.also { person ->
       SchedulerContext.get().copy(reason = PrisonerMerged.DESCRIPTION, source = DataSource.NOMIS).set()
       transaction.executeWithoutResult {
-        val toPerson = personSummaryService.getWithSave(pmi.nomsNumber)
-        transferRepository.findAllByPersonIdentifier(pmi.removedNomsNumber).forEach { transfer ->
+        val toPerson = personSummaryService.getWithSave(nomsNumber)
+        transferRepository.findAllByPersonIdentifier(removedNomsNumber).forEach { transfer ->
           transfer.movePerson(toPerson)
         }
         personSummaryService.remove(person)
       }
-      migrationClient.requestRepair(pmi.removedNomsNumber)
+      migrationClient.requestRepair(removedNomsNumber)
     }
-    migrationClient.requestRepair(pmi.nomsNumber)
+    migrationClient.requestRepair(nomsNumber)
   }
 }

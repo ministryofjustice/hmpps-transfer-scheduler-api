@@ -1,5 +1,6 @@
 package uk.gov.justice.digital.hmpps.transferschedulerapi.domain.referencedata
 
+import io.swagger.v3.oas.annotations.media.Schema
 import jakarta.persistence.Cacheable
 import jakarta.persistence.Entity
 import jakarta.persistence.Table
@@ -24,6 +25,7 @@ class TransferStatus(
   active: Boolean,
   id: UUID,
 ) : ReferenceData(code, description, sequenceNumber, active, id) {
+  @Schema(name = "TransferStatusCode", enumAsRef = true)
   enum class Code {
     PLANNING,
     READY_TO_SCHEDULE,
