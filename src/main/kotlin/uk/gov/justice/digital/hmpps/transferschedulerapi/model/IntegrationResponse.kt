@@ -20,6 +20,7 @@ data class IntegrationResponse(val data: Transfer) {
     val plan: Plan?,
     val schedule: Schedule?,
     val movement: Movement?,
+    val stage: TransferStage,
   )
 
   @Schema(name = "IntegrationPlan")
