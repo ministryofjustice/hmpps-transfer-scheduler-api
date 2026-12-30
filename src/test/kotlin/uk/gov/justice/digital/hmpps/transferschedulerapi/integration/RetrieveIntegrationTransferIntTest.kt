@@ -129,6 +129,7 @@ private infix fun IntegrationResponse.Transfer.verifyAgainst(transfer: uk.gov.ju
   plan?.also { it verifyAgainst transfer.plan!! }
   schedule?.also { it verifyAgainst transfer.schedule!! }
   movement?.also { it verifyAgainst transfer.movement!! }
+  assertThat(stage).isEqualTo(transfer.stage)
 }
 
 private infix fun IntegrationResponse.Plan.verifyAgainst(plan: uk.gov.justice.digital.hmpps.transferschedulerapi.domain.Plan) {

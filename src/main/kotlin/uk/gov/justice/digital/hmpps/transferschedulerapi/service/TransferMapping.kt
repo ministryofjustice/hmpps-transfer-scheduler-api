@@ -101,6 +101,7 @@ fun TransferEntity.forIntegration() = IntegrationResponse.Transfer(
   plan?.forIntegration(),
   schedule?.forIntegration(),
   movement?.forIntegration(),
+  stage,
 )
 
 fun PlanEntity.forIntegration() = IntegrationResponse.Plan(requestedOn, priority.asCodedDescription(), comments)
